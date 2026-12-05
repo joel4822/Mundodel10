@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EL MUNDO DEL 10 | Camisetas & Reliquias de Fútbol con IA</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Oswald -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            neon: '#00f59b',
+                            dark: '#090d16',
+                            card: '#111827',
+                            accent: '#3b82f6'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-emerald-400 selection:text-slate-950 overflow-x-hidden">
+
+    <!-- Notificación Toast Flotante -->
+    <div id="toast" class="fixed bottom-24 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 border border-emerald-500/40 text-white px-5 py-3.5 rounded-2xl shadow-2xl shadow-emerald-500/10 flex items-center gap-3">
+            <div class="bg-emerald-500/20 text-emerald-400 p-1.5 rounded-xl">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <p id="toast-title" class="text-sm font-semibold">Producto añadido</p>
+                <p id="toast-msg" class="text-xs text-slate-400">Se ha actualizado tu carrito</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botón Flotante Directo a WhatsApp (+34 666 47 50 34) -->
+    <a href="https://wa.me/34666475034?text=Hola!%20Vengo%20de%20la%20web%20El%20Mundo%20del%2010%20y%20quiero%20consultar%20por%20una%20camiseta" 
+       target="_blank" rel="noopener noreferrer"
+       class="fixed bottom-5 right-5 z-40 group flex items-center gap-3 bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 font-bold px-4 py-3 rounded-full shadow-2xl shadow-[#25D366]/30 transition-all duration-300 hover:scale-105 active:scale-95">
+        <span class="relative flex h-3 w-3">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-slate-950 opacity-40"></span>
+            <svg viewBox="0 0 32 32" class="w-6 h-6 fill-slate-950 relative -top-1.5 -left-1.5">
+                <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.4L3.2 28.8l6.58-1.724a12.74 12.74 0 0 0 6.224 1.624h.006c7.058 0 12.796-5.74 12.796-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2zm0 23.336h-.004a10.61 10.61 0 0 1-5.41-1.482l-.388-.23-3.904 1.024 1.042-3.806-.252-.402a10.593 10.593 0 0 1-1.626-5.64c0-5.862 4.77-10.632 10.638-10.632 2.84 0 5.51 1.106 7.518 3.116a10.563 10.563 0 0 1 3.114 7.52c0 5.864-4.77 10.632-10.632 10.632zm5.832-7.964c-.32-.16-1.892-.934-2.186-1.04-.292-.106-.506-.16-.72.16-.212.32-.826 1.04-1.012 1.254-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.374.48-.56.16-.186.212-.32.32-.534.106-.212.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.212 0-.56.08-.852.4-.294.32-1.12 1.094-1.12 2.668s1.146 3.094 1.306 3.308c.16.212 2.256 3.444 5.466 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.126.616-.092 1.892-.774 2.158-1.52.266-.748.266-1.388.186-1.52-.08-.134-.292-.214-.612-.374z"/>
+            </svg>
+        </span>
+        <div class="text-left leading-tight pr-1">
+            <span class="block text-[10px] uppercase tracking-wider font-extrabold opacity-80">Habla conmigo</span>
+            <span class="text-xs sm:text-sm font-extrabold">+34 666 47 50 34</span>
+        </div>
+    </a>
+
+    <!-- Barra de Navegación Superior -->
+    <header class="sticky top-0 z-40 bg-slate-950/85 backdrop-blur-xl border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Nuevo Logo Creativo: EL MUNDO DEL 10 -->
+                <div class="flex items-center gap-3 cursor-pointer group" onclick="filterByCategory('Todas')">
+                    <div class="relative w-12 h-12 shrink-0 transition-transform duration-300 group-hover:scale-105">
+                        <svg viewBox="0 0 64 64" class="w-full h-full drop-shadow-[0_0_12px_rgba(16,185,129,0.35)]">
+                            <defs>
+                                <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#0f172a"/>
+                                    <stop offset="100%" stop-color="#022c22"/>
+                                </linearGradient>
+                                <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#fde047"/>
+                                    <stop offset="50%" stop-color="#f59e0b"/>
+                                    <stop offset="100%" stop-color="#d97706"/>
+                                </linearGradient>
+                                <linearGradient id="neonEmerald" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#34d399"/>
+                                    <stop offset="100%" stop-color="#059669"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Escudo Hexagonal de Fútbol -->
+                            <path d="M32 4 L56 13 V33 C56 47 45 56 32 61 C19 56 8 47 8 33 V13 Z" fill="url(#shieldGrad)" stroke="url(#goldGrad)" stroke-width="2.5"/>
+                            <!-- Corona Campeón Superior -->
+                            <path d="M23 15 L26 10 L32 14 L38 10 L41 15 Z" fill="url(#goldGrad)"/>
+                            <!-- Silueta Camiseta de Fútbol -->
+                            <path d="M21 21 L27 18 C29 20 35 20 37 18 L43 21 L50 28 L45 33 L42 30 V50 H22 V30 L19 33 L14 28 Z" fill="url(#neonEmerald)" opacity="0.22" stroke="#34d399" stroke-width="1.5"/>
+                            <!-- Dorsal 10 Estilizado -->
+                            <text x="32" y="42" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="21" fill="url(#goldGrad)" letter-spacing="-0.5">10</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-display text-xl sm:text-2xl tracking-wider font-bold text-white leading-none">EL MUNDO <span class="text-amber-400">DEL 10</span></span>
+                        </div>
+                        <span class="block text-[10px] uppercase tracking-[0.2em] text-emerald-400 font-semibold mt-1">Camisetas & Reliquias</span>
+                    </div>
+                </div>
+
+                <!-- Buscador Desktop -->
+                <div class="hidden md:flex flex-1 max-w-md mx-6">
+                    <div class="relative w-full">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="search-input" placeholder="Buscar equipo, selección o temporada..." 
+                            class="w-full bg-slate-900/90 border border-slate-800 focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-400 outline-none transition">
+                    </div>
+                </div>
+
+                <!-- Botones de Acción -->
+                <div class="flex items-center gap-2.5">
+                    <!-- Contacto Rápido WhatsApp Header -->
+                    <a href="https://wa.me/34666475034?text=Hola!%20Vengo%20de%20El%20Mundo%20del%2010%20y%20tengo%20una%20duda" target="_blank" rel="noopener noreferrer"
+                        class="hidden lg:flex items-center gap-2 bg-slate-900 hover:bg-slate-800 border border-[#25D366]/40 text-[#25D366] px-3.5 py-2.5 rounded-xl text-xs font-bold transition">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>666 47 50 34</span>
+                    </a>
+
+                    <!-- Botón IA Studio -->
+                    <button onclick="openAIModal('realfinder')" 
+                        class="flex items-center gap-2 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-semibold px-3.5 sm:px-4 py-2.5 rounded-xl text-sm transition shadow-lg shadow-emerald-500/20 active:scale-95">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Buscador IA</span>
+                        <span class="sm:hidden">IA</span>
+                    </button>
+
+                    <!-- Botón Carrito -->
+                    <button onclick="toggleCart()" 
+                        class="relative p-2.5 bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-xl text-slate-200 transition active:scale-95">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-amber-400 text-slate-950 text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden border-b border-slate-800/60 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-emerald-900/25 via-slate-950 to-slate-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/90 border border-amber-400/30 text-amber-300 text-xs font-medium">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                        El Mundo del 10 • Colección 25/26 & Reliquias Retro
+                    </div>
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white uppercase leading-[1.08]">
+                        Donde viven las<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-emerald-300 to-teal-400">camisetas legendarias.</span>
+                    </h1>
+                    <p class="text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        Equipaciones actuales, versiones jugador, conjuntos infantiles y reliquias retro históricas desde <strong class="text-emerald-400">20 €</strong>. Encuentra cualquier camiseta real con nuestra <strong class="text-slate-200">IA Gemini</strong> o escríbeme directo por <strong class="text-[#25D366]">WhatsApp (+34 666 47 50 34)</strong>.
+                    </p>
+                    <div class="flex flex-wrap gap-3.5 pt-2">
+                        <a href="#catalogo" class="px-6 py-3.5 rounded-xl bg-white text-slate-950 font-bold text-sm hover:bg-slate-200 transition flex items-center gap-2 shadow-lg">
+                            Explorar Catálogo
+                            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                        </a>
+                        <button onclick="openAIModal('realfinder')" class="px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-emerald-500/40 text-white font-semibold text-sm transition flex items-center gap-2">
+                            <i data-lucide="search-check" class="w-4 h-4 text-emerald-400"></i>
+                            Pedir Camiseta Real con IA
+                        </button>
+                        <a href="https://wa.me/34666475034?text=Hola!%20Vengo%20de%20El%20Mundo%20del%2010%20y%20quiero%20encargar%20una%20camiseta" target="_blank" rel="noopener noreferrer"
+                           class="px-5 py-3.5 rounded-xl bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/50 text-[#25D366] font-bold text-sm transition flex items-center gap-2">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            WhatsApp Directo
+                        </a>
+                    </div>
+                    <!-- Garantías rápidas -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800/80 max-w-lg text-xs text-slate-400">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="tag" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                            <span>Desde 20 € Base</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="shirt" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                            <span>Dorsal +2 €</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="award" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                            <span>Parches +1 €/u</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabla Visual de Tarifas Oficiales en Hero -->
+                <div class="lg:col-span-5">
+                    <div class="relative bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 rounded-3xl p-6 shadow-2xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full flex items-center gap-1.5">
+                                <i data-lucide="list-checks" class="w-3.5 h-3.5"></i> Tarifas Oficiales
+                            </span>
+                            <span class="text-xs text-slate-400">IVA Incluido</span>
+                        </div>
+                        
+                        <div class="space-y-2 text-sm">
+                            <div class="flex items-center justify-between px-3.5 py-2 rounded-xl bg-slate-950/90 border border-slate-800/80">
+                                <span class="text-slate-200 font-medium">🚶🏻‍♂️ Fan Version</span>
+                                <span class="font-display font-bold text-emerald-400 text-base">20 €</span>
+                            </div>
+                            <div class="flex items-center justify-between px-3.5 py-2 rounded-xl bg-slate-950/90 border border-slate-800/80">
+                                <span class="text-slate-200 font-medium">🏃🏻‍♂️ Player Version</span>
+                                <span class="font-display font-bold text-emerald-400 text-base">22 €</span>
+                            </div>
+                            <div class="flex items-center justify-between px-3.5 py-2 rounded-xl bg-slate-950/90 border border-slate-800/80">
+                                <span class="text-slate-200 font-medium">🧍🏻 Retro Version</span>
+                                <span class="font-display font-bold text-emerald-400 text-base">22 €</span>
+                            </div>
+                            <div class="flex items-center justify-between px-3.5 py-2 rounded-xl bg-slate-950/90 border border-slate-800/80">
+                                <span class="text-slate-200 font-medium">🧍🏼 Kids Set (Conjunto Niño)</span>
+                                <span class="font-display font-bold text-emerald-400 text-base">20 €</span>
+                            </div>
+                            <div class="flex items-center justify-between px-3.5 py-2 rounded-xl bg-slate-950/90 border border-slate-800/80">
+                                <span class="text-slate-200 font-medium">🕴🏻 Long-sleeve Fan</span>
+                                <span class="font-display font-bold text-emerald-400 text-base">22 €</span>
+                            </div>
+                            <div class="flex items-center justify-between px-3.5 py-2 rounded-xl bg-slate-950/90 border border-slate-800/80">
+                                <span class="text-slate-200 font-medium">🕺🏻 Long-sleeve Player</span>
+                                <span class="font-display font-bold text-emerald-400 text-base">24 €</span>
+                            </div>
+                            <div class="flex items-center justify-between px-3.5 py-2 rounded-xl bg-slate-950/90 border border-slate-800/80">
+                                <span class="text-slate-200 font-medium">🕺🏻 Long-sleeve Retro</span>
+                                <span class="font-display font-bold text-emerald-400 text-base">24 €</span>
+                            </div>
+                        </div>
+
+                        <!-- Extras -->
+                        <div class="mt-4 pt-3 border-t border-slate-800 grid grid-cols-2 gap-2 text-xs">
+                            <div class="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-2.5 text-center">
+                                <span class="block text-slate-300">Nombre y Dorsal</span>
+                                <strong class="text-emerald-400 font-display text-sm">+ 2 €</strong>
+                            </div>
+                            <div class="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-2.5 text-center">
+                                <span class="block text-slate-300">Cada Parche</span>
+                                <strong class="text-emerald-400 font-display text-sm">+ 1 € / parche</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Principal: Filtros y Catálogo -->
+    <main id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <!-- Buscador Móvil -->
+        <div class="md:hidden mb-6">
+            <div class="relative w-full">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input type="text" id="search-input-mobile" placeholder="Buscar equipo, selección o temporada..." 
+                    class="w-full bg-slate-900 border border-slate-800 focus:border-emerald-400 rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder-slate-400 outline-none">
+            </div>
+        </div>
+
+        <!-- Barra de Filtros por Categoría y Ordenación -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+            <div class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 no-scrollbar" id="category-filters">
+                <button onclick="filterByCategory('Todas')" data-cat="Todas" class="cat-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-400 text-slate-950 transition whitespace-nowrap">
+                    Todas
+                </button>
+                <button onclick="filterByCategory('LaLiga')" data-cat="LaLiga" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition whitespace-nowrap">
+                    🇪🇸 LaLiga
+                </button>
+                <button onclick="filterByCategory('Premier League')" data-cat="Premier League" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition whitespace-nowrap">
+                    🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League
+                </button>
+                <button onclick="filterByCategory('Selecciones')" data-cat="Selecciones" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition whitespace-nowrap">
+                    🌍 Selecciones
+                </button>
+                <button onclick="filterByCategory('Retro')" data-cat="Retro" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition whitespace-nowrap">
+                    🕰️ Retro Clásicas
+                </button>
+            </div>
+
+            <div class="flex items-center gap-3 self-end md:self-auto">
+                <span id="results-count" class="text-xs text-slate-400">Mostrando 12 camisetas</span>
+                <select id="sort-select" onchange="renderCatalog()" class="bg-slate-900 border border-slate-800 text-slate-200 text-xs rounded-xl px-3 py-2.5 outline-none focus:border-emerald-400">
+                    <option value="featured">Destacadas</option>
+                    <option value="price-asc">Precio: Menor a Mayor</option>
+                    <option value="price-desc">Precio: Mayor a Menor</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Grid de Productos -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Las tarjetas se inyectan dinámicamente vía JS -->
+        </div>
+
+        <!-- Estado Vacío si no hay resultados -->
+        <div id="empty-state" class="hidden text-center py-20 bg-slate-900/40 rounded-3xl border border-slate-800/80">
+            <i data-lucide="search-x" class="w-12 h-12 text-slate-600 mx-auto mb-3"></i>
+            <h3 class="text-lg font-bold text-white">No encontramos camisetas con ese filtro</h3>
+            <p class="text-sm text-slate-400 mt-1 mb-5">Prueba con otro término o pregunta a nuestro asistente IA.</p>
+            <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-emerald-400 text-slate-950 font-semibold text-sm">Ver todo el catálogo</button>
+        </div>
+    </main>
+
+    <!-- Banner Llamada a la Acción IA -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div class="bg-gradient-to-r from-slate-900 via-emerald-950/40 to-slate-900 border border-emerald-500/30 rounded-3xl p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="space-y-2 text-center md:text-left">
+                <div class="inline-flex items-center gap-1.5 text-emerald-400 text-xs font-bold uppercase tracking-wider">
+                    <i data-lucide="cpu" class="w-4 h-4"></i> Impulsado por Gemini AI
+                </div>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white uppercase">¿Buscas una camiseta real que no ves en portada?</h2>
+                <p class="text-slate-400 text-sm max-w-xl">
+                    Dile a nuestra IA qué camiseta real histórica o actual quieres (ej. <em>"Real Madrid 2016/17 morada manga larga"</em> o <em>"Barça 2008/09"</em>). La localizará con su precio oficial (20 € - 24 €) lista para añadir dorsal (+2 €) y parches (+1 €).
+                </p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-3 shrink-0">
+                <button onclick="openAIModal('realfinder')" class="px-5 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-sm transition flex items-center gap-2">
+                    <i data-lucide="search-check" class="w-4 h-4"></i> Buscar Camiseta Real IA
+                </button>
+                <button onclick="openAIModal('recommender')" class="px-5 py-3 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-white font-semibold text-sm transition flex items-center gap-2">
+                    <i data-lucide="bot" class="w-4 h-4 text-emerald-400"></i> Asesor de Compra IA
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 bg-slate-950 py-10 pb-24 sm:pb-10 text-slate-400 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8">
+                    <svg viewBox="0 0 64 64" class="w-full h-full">
+                        <path d="M32 4 L56 13 V33 C56 47 45 56 32 61 C19 56 8 47 8 33 V13 Z" fill="#0f172a" stroke="#f59e0b" stroke-width="3"/>
+                        <text x="32" y="42" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="22" fill="#fbbf24">10</text>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-display text-lg font-bold text-white">EL MUNDO <span class="text-amber-400">DEL 10</span></span>
+                    <span class="block sm:inline sm:ml-2 text-xs text-slate-500">© 2026 Todos los derechos reservados.</span>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-5 text-xs">
+                <a href="https://wa.me/34666475034?text=Hola!%20Te%20escribo%20desde%20El%20Mundo%20del%2010" target="_blank" rel="noopener noreferrer" class="text-[#25D366] hover:underline font-semibold flex items-center gap-1.5">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp: +34 666 47 50 34
+                </a>
+                <span>Envíos a toda España y Europa</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         MODAL DE DETALLE Y PERSONALIZACIÓN DE CAMISETA
+    ====================================================================== -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl animate-[fadeIn_0.2s_ease-out]">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800">
+                <span id="modal-category" class="text-xs font-bold uppercase tracking-wider text-emerald-400">LaLiga</span>
+                <button onclick="closeProductModal()" class="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6 grid grid-cols-1 md:grid-cols-12 gap-6 max-h-[85vh] overflow-y-auto">
+                <!-- Vista previa de camiseta + Dorsal y Parches en vivo -->
+                <div class="md:col-span-5 bg-slate-950 border border-slate-800 rounded-2xl p-5 flex flex-col items-center justify-between relative">
+                    <div class="w-full flex justify-between items-center text-[11px] text-slate-400">
+                        <span id="preview-version-badge" class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2.5 py-0.5 rounded-full font-semibold">🚶🏻‍♂️ Fan Version</span>
+                        <span id="preview-patches-badge" class="text-slate-400">0 parches</span>
+                    </div>
+
+                    <div id="modal-jersey-preview" class="w-44 h-44 flex items-center justify-center my-2">
+                        <!-- SVG dinámico de la camiseta -->
+                    </div>
+
+                    <!-- Vista previa dorsal en tiempo real -->
+                    <div class="text-center bg-slate-900/90 border border-slate-800 px-4 py-2.5 rounded-xl w-full">
+                        <p class="text-[10px] uppercase tracking-widest text-slate-400">Vista previa estampación (+2 €)</p>
+                        <p id="preview-name" class="font-display text-base font-bold text-white tracking-wider uppercase mt-0.5">SIN NOMBRE</p>
+                        <p id="preview-number" class="font-display text-2xl font-bold text-emerald-400 leading-none">--</p>
+                    </div>
+                </div>
+
+                <!-- Opciones de compra y personalización -->
+                <div class="md:col-span-7 space-y-4">
+                    <div>
+                        <h3 id="modal-title" class="text-xl font-bold text-white">Nombre Camiseta</h3>
+                        <p id="modal-season" class="text-xs text-slate-400 mt-0.5">Temporada 2025/2026</p>
+                        <div class="mt-2 flex flex-wrap items-baseline gap-2">
+                            <span id="modal-price" class="text-3xl font-display font-bold text-emerald-400">20,00 €</span>
+                            <span id="price-breakdown" class="text-xs text-slate-400">Base: 20 €</span>
+                        </div>
+                    </div>
+
+                    <!-- Selector de Versión Oficial -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">1. Elige Versión de Camiseta</label>
+                        <select id="version-selector" onchange="selectVersion(this.value)" class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                            <option value="fan">🚶🏻‍♂️ Fan Version — 20,00 €</option>
+                            <option value="player">🏃🏻‍♂️ Player Version — 22,00 €</option>
+                            <option value="retro">🧍🏻 Retro Version — 22,00 €</option>
+                            <option value="kids">🧍🏼 Kids Set (Conjunto Niño) — 20,00 €</option>
+                            <option value="ls_fan">🕴🏻 Long-sleeve Fan (Manga Larga) — 22,00 €</option>
+                            <option value="ls_player">🕺🏻 Long-sleeve Player (Manga Larga) — 24,00 €</option>
+                            <option value="ls_retro">🕺🏻 Long-sleeve Retro (Manga Larga) — 24,00 €</option>
+                        </select>
+                    </div>
+
+                    <!-- Selector de Talla -->
+                    <div>
+                        <div class="flex justify-between text-xs mb-1.5">
+                            <span class="font-semibold text-slate-300">2. Selecciona tu talla</span>
+                            <span id="size-hint" class="text-slate-400">Adulto estándar</span>
+                        </div>
+                        <div class="grid grid-cols-5 gap-2" id="size-selector">
+                            <button type="button" onclick="selectSize('S')" class="size-btn py-2 rounded-xl border border-slate-700 bg-slate-950 text-sm font-semibold hover:border-emerald-400 transition">S</button>
+                            <button type="button" onclick="selectSize('M')" class="size-btn py-2 rounded-xl border border-emerald-400 bg-emerald-400/15 text-emerald-400 text-sm font-bold transition">M</button>
+                            <button type="button" onclick="selectSize('L')" class="size-btn py-2 rounded-xl border border-slate-700 bg-slate-950 text-sm font-semibold hover:border-emerald-400 transition">L</button>
+                            <button type="button" onclick="selectSize('XL')" class="size-btn py-2 rounded-xl border border-slate-700 bg-slate-950 text-sm font-semibold hover:border-emerald-400 transition">XL</button>
+                            <button type="button" onclick="selectSize('XXL')" class="size-btn py-2 rounded-xl border border-slate-700 bg-slate-950 text-sm font-semibold hover:border-emerald-400 transition">XXL</button>
+                        </div>
+                    </div>
+
+                    <!-- Personalización Nombre y Dorsal (+2 €) -->
+                    <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-white flex items-center gap-1.5">
+                                <i data-lucide="pen-tool" class="w-3.5 h-3.5 text-emerald-400"></i>
+                                3. Nombre y Dorsal (+2,00 €)
+                            </span>
+                            <span class="text-[11px] text-slate-400">Opcional</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <div class="col-span-2">
+                                <input type="text" id="custom-name-input" maxlength="15" placeholder="Nombre (ej. BELLINGHAM)" oninput="updateCustomization()"
+                                    class="w-full bg-slate-900 border border-slate-800 focus:border-emerald-400 rounded-xl px-3 py-2 text-xs text-white uppercase outline-none">
+                            </div>
+                            <div>
+                                <input type="number" id="custom-number-input" min="1" max="99" placeholder="Nº" oninput="updateCustomization()"
+                                    class="w-full bg-slate-900 border border-slate-800 focus:border-emerald-400 rounded-xl px-3 py-2 text-xs text-white text-center outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Selección de Parches (+1 € por cada parche) -->
+                    <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3.5 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-white flex items-center gap-1.5">
+                                <i data-lucide="award" class="w-3.5 h-3.5 text-emerald-400"></i>
+                                4. Parches Oficiales (+1,00 € / parche)
+                            </span>
+                            <span id="patches-cost-label" class="text-[11px] text-emerald-400 font-semibold">0 €</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                            <label class="flex items-center gap-2 bg-slate-900 border border-slate-800 rounded-xl px-2.5 py-2 cursor-pointer hover:border-emerald-500/40">
+                                <input type="checkbox" value="Competición / Liga" onchange="updateCustomization()" class="patch-checkbox accent-emerald-400 rounded">
+                                <span class="truncate">Liga / UEFA</span>
+                            </label>
+                            <label class="flex items-center gap-2 bg-slate-900 border border-slate-800 rounded-xl px-2.5 py-2 cursor-pointer hover:border-emerald-500/40">
+                                <input type="checkbox" value="Champions / Copas" onchange="updateCustomization()" class="patch-checkbox accent-emerald-400 rounded">
+                                <span class="truncate">Champions</span>
+                            </label>
+                            <label class="flex items-center gap-2 bg-slate-900 border border-slate-800 rounded-xl px-2.5 py-2 cursor-pointer hover:border-emerald-500/40">
+                                <input type="checkbox" value="Campeón / Mundial" onchange="updateCustomization()" class="patch-checkbox accent-emerald-400 rounded">
+                                <span class="truncate">Campeón</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button onclick="confirmAddToCart()" class="w-full py-3.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 active:scale-98">
+                        <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                        Añadir al Carrito
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         CARRITO DE COMPRAS LATERAL (DRAWER)
+    ====================================================================== -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div onclick="toggleCart()" class="absolute inset-0 bg-slate-950/75 backdrop-blur-sm"></div>
+        
+        <!-- Panel Lateral -->
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-slate-900 border-l border-slate-800 flex flex-col shadow-2xl">
+            <div class="p-6 border-b border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-emerald-400"></i>
+                    <h2 class="font-display text-xl font-bold uppercase tracking-wide text-white">Tu Carrito</h2>
+                </div>
+                <button onclick="toggleCart()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Lista de Artículos -->
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <!-- Items dinámicos -->
+            </div>
+
+            <!-- Resumen y Checkout -->
+            <div class="p-6 border-t border-slate-800 bg-slate-950/90 space-y-4">
+                <div class="space-y-1.5 text-sm">
+                    <div class="flex justify-between text-slate-400">
+                        <span>Subtotal</span>
+                        <span id="cart-subtotal">0,00 €</span>
+                    </div>
+                    <div class="flex justify-between text-slate-400">
+                        <span>Envío Estándar (España/UE)</span>
+                        <span id="cart-shipping" class="text-emerald-400 font-medium">Gratis</span>
+                    </div>
+                    <div class="flex justify-between text-base font-bold text-white pt-2 border-t border-slate-800">
+                <button id="checkout-btn" onclick="sendCartToWhatsApp()" disabled 
+                    class="w-full py-3.5 rounded-xl bg-[#25D366] disabled:bg-slate-800 disabled:text-slate-500 hover:bg-[#20bd5a] text-slate-950 font-extrabold text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-[#25D366]/20">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    Pedir por WhatsApp (+34 666 47 50 34)
+                </button>
+                <button id="sim-checkout-btn" onclick="processCheckout()" disabled 
+                    class="w-full py-2.5 rounded-xl bg-slate-800 disabled:bg-slate-900 disabled:text-slate-600 hover:bg-slate-700 text-slate-200 font-semibold text-xs transition flex items-center justify-center gap-2">
+                    <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+                    Confirmar Pedido en Web
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL INTERACTIVO DE ESTUDIO IA (GEMINI API)
+    ====================================================================== -->
+    <div id="ai-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+        <div class="bg-slate-900 border border-emerald-500/30 rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+            <!-- Cabecera del Modal IA -->
+            <div class="px-6 py-4 bg-gradient-to-r from-slate-950 via-emerald-950/30 to-slate-950 border-b border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-amber-400">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-lg font-bold text-white tracking-wide uppercase">El Mundo del 10 • Estudio IA</h3>
+                        <p class="text-[11px] text-emerald-400">Localizador de camisetas reales y asesor deportivo</p>
+                    </div>
+                </div>
+                <button onclick="closeAIModal()" class="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Pestañas de Modo IA -->
+            <div class="grid grid-cols-2 border-b border-slate-800 bg-slate-950/50 p-1.5 gap-1.5">
+                <button id="tab-realfinder" onclick="switchAITab('realfinder')" class="py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 bg-emerald-400 text-slate-950 transition">
+                    <i data-lucide="search-check" class="w-4 h-4"></i> Pedir Camiseta Real IA
+                </button>
+                <button id="tab-recommender" onclick="switchAITab('recommender')" class="py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 text-slate-400 hover:text-white transition">
+                    <i data-lucide="bot" class="w-4 h-4"></i> Asesor de Compra IA
+                </button>
+            </div>
+
+            <!-- Contenido Dinámico de IA -->
+            <div class="p-6 overflow-y-auto flex-1 space-y-5">
+                
+                <!-- MODO 1: BUSCADOR DE CAMISETA REAL -->
+                <div id="ai-panel-realfinder" class="space-y-4">
+                    <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 space-y-3">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-emerald-400">
+                            ¿Qué camiseta REAL histórica o actual quieres conseguir?
+                        </label>
+                        <p class="text-xs text-slate-400">
+                            Escribe el equipo o selección real, la temporada y si la quieres en versión Fan (20€), Player (22€), Retro (22€), Kids Set (20€) o Manga Larga (22€/24€).
+                        </p>
+                        <textarea id="ai-real-prompt" rows="2" placeholder="Ej: Real Madrid 2016/17 morada segunda equipación manga larga de Cristiano Ronaldo..."
+                            class="w-full bg-slate-900 border border-slate-800 focus:border-emerald-400 rounded-xl p-3 text-sm text-white placeholder-slate-500 outline-none resize-none"></textarea>
+                        
+                        <!-- Ejemplos reales rápidos -->
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="setRealPrompt('FC Barcelona 2008/09 primera equipación retro del triplete')" class="text-[11px] bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 px-2.5 py-1 rounded-lg transition">
+                                🔵🔴 Barça 2008/09 Retro
+                            </button>
+                            <button onclick="setRealPrompt('Real Madrid 2016/17 morada final Cardiff manga larga')" class="text-[11px] bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 px-2.5 py-1 rounded-lg transition">
+                                🟣 Real Madrid 16/17 Morada
+                            </button>
+                            <button onclick="setRealPrompt('Manchester United 2007/08 roja manga larga Cristiano')" class="text-[11px] bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 px-2.5 py-1 rounded-lg transition">
+                                🔴 Man Utd 2007/08 Retro
+                            </button>
+                            <button onclick="setRealPrompt('España 2010 azul marino segunda equipación campeón del mundo')" class="text-[11px] bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 px-2.5 py-1 rounded-lg transition">
+                                🇪🇸 España 2010 Azul
+                            </button>
+                        </div>
+
+                        <button onclick="askAIRealShirt()" id="btn-run-real" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:opacity-95 text-slate-950 font-bold text-sm transition flex items-center justify-center gap-2">
+                            <i data-lucide="search" class="w-4 h-4"></i> Localizar Camiseta Real y Preparar Pedido
+                        </button>
+                    </div>
+                </div>
+
+                <!-- MODO 2: RECOMENDADOR -->
+                <div id="ai-panel-recommender" class="hidden space-y-4">
+                    <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2">
+                            Cuéntale a la IA qué estilo buscas
+                        </label>
+                        <textarea id="ai-rec-prompt" rows="3" placeholder="Ej: Busco una camiseta retro elegante o una versión jugador transpirable para entrenar..."
+                            class="w-full bg-slate-900 border border-slate-800 focus:border-emerald-400 rounded-xl p-3 text-sm text-white placeholder-slate-500 outline-none resize-none"></textarea>
+                        
+                        <!-- Sugerencias rápidas -->
+                        <div class="flex flex-wrap gap-2 mt-3">
+                            <button onclick="setRecPrompt('Me gustan los diseños retro de los años 90 o 2000')" class="text-[11px] bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 px-2.5 py-1 rounded-lg transition">
+                                🕰️ Estilo Retro Clásico (22€)
+                            </button>
+                            <button onclick="setRecPrompt('Busco una Player Version ajustada para jugar partidos')" class="text-[11px] bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 px-2.5 py-1 rounded-lg transition">
+                                🏃🏻‍♂️ Player Version (22€)
+                            </button>
+                            <button onclick="setRecPrompt('Quiero un Kids Set conjunto completo para niño')" class="text-[11px] bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 px-2.5 py-1 rounded-lg transition">
+                                🧍🏼 Kids Set (20€)
+                            </button>
+                        </div>
+
+                        <button onclick="askAIRecommender()" id="btn-run-rec" class="mt-4 w-full py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-sm transition flex items-center justify-center gap-2">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i> Obtener Recomendación
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loader de IA -->
+                <div id="ai-loading" class="hidden py-8 text-center space-y-3">
+                    <div class="w-10 h-10 border-4 border-emerald-400/30 border-t-emerald-400 rounded-full animate-spin mx-auto"></div>
+                    <p class="text-sm text-emerald-400 font-medium animate-pulse">Gemini está verificando la equipación real y su tarifa oficial...</p>
+                </div>
+
+                <!-- Resultado de IA -->
+                <div id="ai-result-box" class="hidden bg-slate-950 border border-emerald-500/30 rounded-2xl p-5 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+                            <i data-lucide="check-circle" class="w-4 h-4"></i> Equipación Verificada por KitsAI
+                        </span>
+                        <span class="text-[11px] text-slate-500">Gemini 3 Flash</span>
+                    </div>
+                    <div id="ai-result-content" class="text-sm text-slate-200 leading-relaxed space-y-3">
+                        <!-- Texto formateado de Gemini -->
+                    </div>
+                    <!-- Botón para configurar tallas/dorsal/parches y añadir al carrito -->
+                    <div id="ai-action-footer" class="pt-2"></div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         LÓGICA DE LA APLICACIÓN + INTEGRACIÓN GEMINI API
+    ====================================================================== -->
+    <script>
+        // TARIFAS OFICIALES EXACTAS (EUR €)
+        const VERSIONS = {
+            fan:       { id: 'fan',       label: '🚶🏻‍♂️ Fan Version',          price: 20.00, isLongSleeve: false, isKids: false },
+            player:    { id: 'player',    label: '🏃🏻‍♂️ Player Version',       price: 22.00, isLongSleeve: false, isKids: false },
+            retro:     { id: 'retro',     label: '🧍🏻 Retro Version',        price: 22.00, isLongSleeve: false, isKids: false },
+            kids:      { id: 'kids',      label: '🧍🏼 Kids Set',             price: 20.00, isLongSleeve: false, isKids: true  },
+            ls_fan:    { id: 'ls_fan',    label: '🕴🏻 Long-sleeve Fan',      price: 22.00, isLongSleeve: true,  isKids: false },
+            ls_player: { id: 'ls_player', label: '🕺🏻 Long-sleeve Player',   price: 24.00, isLongSleeve: true,  isKids: false },
+            ls_retro:  { id: 'ls_retro',  label: '🕺🏻 Long-sleeve Retro',    price: 24.00, isLongSleeve: true,  isKids: false }
+        };
+
+        const PRINTING_PRICE = 2.00; // Name & number printing: 2€
+        const PATCH_PRICE = 1.00;    // Each patch: 1€
+
+        // 1. CATÁLOGO DE PRODUCTOS REALES (Precios base según versión por defecto)
+        let PRODUCTS = [
+            {
+                id: 1,
+                name: "FC Barcelona Local 25/26",
+                category: "LaLiga",
+                season: "2025/2026 • Primera Equipación",
+                defaultVersion: "fan",
+                primaryColor: "#004D98",
+                secondaryColor: "#A50044",
+                accentColor: "#EDBB00",
+                pattern: "stripes",
+                badge: "Top Ventas",
+                description: "Diseño clásico blaugrana con detalles dorados. Disponible en Fan (20€), Player (22€), Kids Set (20€) y Manga Larga."
+            },
+            {
+                id: 2,
+                name: "Real Madrid Local 25/26",
+                category: "LaLiga",
+                season: "2025/2026 • Primera Equipación",
+                defaultVersion: "fan",
+                primaryColor: "#FFFFFF",
+                secondaryColor: "#1E293B",
+                accentColor: "#D4AF37",
+                pattern: "clean",
+                badge: "Oficial",
+                description: "Blanco impoluto con detalles metálicos. Elige versión Fan (20€), Player (22€) o Long-sleeve (22€/24€)."
+            },
+            {
+                id: 3,
+                name: "Atlético de Madrid Local 25/26",
+                category: "LaLiga",
+                season: "2025/2026 • Primera Equipación",
+                defaultVersion: "fan",
+                primaryColor: "#CB3524",
+                secondaryColor: "#FFFFFF",
+                accentColor: "#1D3C78",
+                pattern: "stripes",
+                badge: null,
+                description: "Franjas rojiblancas clásicas con cuello azul marino. Personalizable con dorsal (+2€) y parches (+1€)."
+            },
+            {
+                id: 4,
+                name: "Manchester City Local 25/26",
+                category: "Premier League",
+                season: "2025/2026 • Primera Equipación",
+                defaultVersion: "player",
+                primaryColor: "#6CABDD",
+                secondaryColor: "#1C2C5B",
+                accentColor: "#FFFFFF",
+                pattern: "clean",
+                badge: "Player 22€",
+                description: "Azul celeste con ribetes marino. Disponible desde 20€ (Fan/Kids) hasta 24€ (Long-sleeve Player)."
+            },
+            {
+                id: 5,
+                name: "Arsenal FC Local 25/26",
+                category: "Premier League",
+                season: "2025/2026 • Primera Equipación",
+                defaultVersion: "fan",
+                primaryColor: "#EF0107",
+                secondaryColor: "#FFFFFF",
+                accentColor: "#063672",
+                pattern: "sleeves",
+                badge: null,
+                description: "Cuerpo rojo intenso con mangas blancas clásicas. Opciones de manga corta y manga larga."
+            },
+            {
+                id: 6,
+                name: "Liverpool FC Tercera 25/26",
+                category: "Premier League",
+                season: "2025/2026 • Tercera Equipación",
+                defaultVersion: "ls_fan",
+                primaryColor: "#111827",
+                secondaryColor: "#00B2A9",
+                accentColor: "#EF4444",
+                pattern: "sash",
+                badge: "Manga Larga",
+                description: "Negro carbón con franja diagonal turquesa y detalles rojos."
+            },
+            {
+                id: 7,
+                name: "Selección Española Local",
+                category: "Selecciones",
+                season: "Campeones de Europa",
+                defaultVersion: "fan",
+                primaryColor: "#AA151B",
+                secondaryColor: "#F1BF00",
+                accentColor: "#0A2240",
+                pattern: "clean",
+                badge: "Campeones",
+                description: "La Roja con detalles en amarillo gualda. Añade parche de Campeón de Europa por +1€."
+            },
+            {
+                id: 8,
+                name: "Selección Argentina 3 Estrellas",
+                category: "Selecciones",
+                season: "Campeones del Mundo",
+                defaultVersion: "fan",
+                primaryColor: "#74ACDF",
+                secondaryColor: "#FFFFFF",
+                accentColor: "#F6B40E",
+                pattern: "stripes",
+                badge: "3 Estrellas",
+                description: "Franjas albicelestes con detalles dorados. Disponible también en Kids Set (20€) y Player (22€)."
+            },
+            {
+                id: 9,
+                name: "Selección Japón Edición Especial",
+                category: "Selecciones",
+                season: "Primera Equipación",
+                defaultVersion: "player",
+                primaryColor: "#002395",
+                secondaryColor: "#38BDF8",
+                accentColor: "#EF4444",
+                pattern: "sash",
+                badge: "Top Diseño",
+                description: "Azul samurái con gráficos geométricos en el pecho."
+            },
+            {
+                id: 10,
+                name: "Brasil Retro 1998 Clásica",
+                category: "Retro",
+                season: "Retro Version 1998",
+                defaultVersion: "retro",
+                primaryColor: "#FEDD00",
+                secondaryColor: "#009739",
+                accentColor: "#012169",
+                pattern: "clean",
+                badge: "Retro 22€",
+                description: "Mítica canarinha del Mundial 98 con cuello verde. Disponible en Retro (22€) y Long-sleeve Retro (24€)."
+            },
+            {
+                id: 11,
+                name: "AC Milan Retro 2006/07",
+                category: "Retro",
+                season: "Retro Version Atenas 2007",
+                defaultVersion: "ls_retro",
+                primaryColor: "#FB090B",
+                secondaryColor: "#000000",
+                accentColor: "#FFFFFF",
+                pattern: "stripes",
+                badge: "LS Retro 24€",
+                description: "Franjas rossoneri de la séptima Champions. Ideal con dorsal KAKÁ #22 (+2€) y parches (+1€/u)."
+            },
+            {
+                id: 12,
+                name: "Francia Retro 1998 Zidane",
+                category: "Retro",
+                season: "Retro Version París 98",
+                defaultVersion: "retro",
+                primaryColor: "#002654",
+                secondaryColor: "#ED2939",
+                accentColor: "#FFFFFF",
+                pattern: "sash",
+                badge: "Retro 22€",
+                description: "Azul cobalto con la franja tricolor horizontal en el pecho."
+            }
+        ];
+
+        // Estado global de la aplicación
+        let currentCategory = 'Todas';
+        let searchQuery = '';
+        let cart = JSON.parse(localStorage.getItem('kitsai_cart_v2')) || [];
+        let selectedProduct = null;
+        let selectedVersionKey = 'fan';
+        let selectedSize = 'M';
+
+        // Formateador de moneda en Euros (€)
+        const formatEUR = (amount) => {
+            return amount.toLocaleString('es-ES', { style: 'currency', currency: 'EUR' });
+        };
+
+        // Generador de SVG realista para cada camiseta (soporta manga corta y manga larga)
+        function generateJerseySVG(product, sizeClass = "w-36 h-36", isLongSleeve = false) {
+            const { primaryColor, secondaryColor, accentColor, pattern } = product;
+            let patternSVG = '';
+
+            if (pattern === 'stripes') {
+                patternSVG = `
+                    <rect x="70" y="22" width="14" height="153" fill="${secondaryColor}" />
+                    <rect x="93" y="25" width="14" height="150" fill="${secondaryColor}" />
+                    <rect x="116" y="22" width="14" height="153" fill="${secondaryColor}" />
+                `;
+            } else if (pattern === 'sash') {
+                patternSVG = `
+                    <polygon points="58,45 142,125 142,155 58,75" fill="${secondaryColor}" opacity="0.9"/>
+                    <polygon points="58,75 142,155 142,163 58,83" fill="${accentColor}" opacity="0.9"/>
+                `;
+            } else if (pattern === 'sleeves') {
+                patternSVG = `
+                    <path d="M55,30 L10,125 L32,135 L58,72 Z" fill="${secondaryColor}" />
+                    <path d="M145,30 L190,125 L168,135 L142,72 Z" fill="${secondaryColor}" />
+                `;
+            }
+
+            // Trazado manga corta vs manga larga
+            const bodyPath = isLongSleeve
+                ? "M55,30 L80,20 C88,28 112,28 120,20 L145,30 L190,130 L168,140 L142,72 L142,175 L58,175 L58,72 L32,140 L10,130 Z"
+                : "M55,30 L80,20 C88,28 112,28 120,20 L145,30 L180,60 L160,85 L142,72 L142,175 L58,175 L58,72 L40,85 L20,60 Z";
+
+            const clipId = `jersey-clip-${product.id}-${isLongSleeve ? 'ls' : 'ss'}-${Math.floor(Math.random()*10000)}`;
+
+            return `
+                <svg viewBox="0 0 200 200" class="${sizeClass} drop-shadow-xl transition-transform duration-300 group-hover:scale-105">
+                    <defs>
+                        <clipPath id="${clipId}">
+                            <path d="${bodyPath}" />
+                        </clipPath>
+                    </defs>
+                    <g clip-path="url(#${clipId})">
+                        <rect x="0" y="0" width="200" height="200" fill="${primaryColor}" />
+                        ${patternSVG}
+                        <rect x="58" y="20" width="8" height="155" fill="#000000" opacity="0.12" />
+                        <rect x="134" y="20" width="8" height="155" fill="#000000" opacity="0.12" />
+                    </g>
+                    <path d="${bodyPath}" fill="none" stroke="${accentColor}" stroke-width="2.5" stroke-opacity="0.85"/>
+                    <path d="M80,20 C88,33 112,33 120,20" fill="none" stroke="${accentColor}" stroke-width="3.5" />
+                    <circle cx="118" cy="64" r="8" fill="${accentColor}" stroke="#0f172a" stroke-width="1.5"/>
+                </svg>
+            `;
+        }
+
+        // 2. RENDERIZADO DEL CATÁLOGO
+        function renderCatalog() {
+            const grid = document.getElementById('products-grid');
+            const emptyState = document.getElementById('empty-state');
+            const sortBy = document.getElementById('sort-select').value;
+
+            let filtered = PRODUCTS.filter(p => {
+                const matchCat = currentCategory === 'Todas' || p.category === currentCategory;
+                const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                    p.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                    p.description.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchCat && matchSearch;
+            });
+
+            if (sortBy === 'price-asc') {
+                filtered.sort((a, b) => VERSIONS[a.defaultVersion].price - VERSIONS[b.defaultVersion].price);
+            } else if (sortBy === 'price-desc') {
+                filtered.sort((a, b) => VERSIONS[b.defaultVersion].price - VERSIONS[a.defaultVersion].price);
+            }
+
+            document.getElementById('results-count').textContent = `Mostrando ${filtered.length} camiseta${filtered.length !== 1 ? 's' : ''}`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(product => {
+                const defVer = VERSIONS[product.defaultVersion] || VERSIONS.fan;
+                return `
+                <div class="group bg-slate-900/90 border border-slate-800/90 hover:border-emerald-500/50 rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-500/5">
+                    <div>
+                        <div onclick="openProductModal(${product.id})" class="cursor-pointer relative h-52 bg-gradient-to-b from-slate-950 to-slate-900 flex items-center justify-center p-4 border-b border-slate-800/60">
+                            ${product.badge ? `<span class="absolute top-3.5 left-3.5 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-400/15 text-emerald-400 border border-emerald-400/30">${product.badge}</span>` : ''}
+                            <span class="absolute top-3.5 right-3.5 text-[11px] font-medium text-slate-400 bg-slate-950/80 px-2.5 py-1 rounded-lg border border-slate-800">${product.category}</span>
+                            ${generateJerseySVG(product, "w-36 h-36", defVer.isLongSleeve)}
+                        </div>
+
+                        <div class="p-5">
+                            <p class="text-[11px] text-slate-400 font-medium">${product.season}</p>
+                            <h3 onclick="openProductModal(${product.id})" class="cursor-pointer font-bold text-base text-white group-hover:text-emerald-400 transition mt-1">
+                                ${product.name}
+                            </h3>
+                            <p class="text-xs text-slate-400 mt-2 line-clamp-2 leading-relaxed">
+                                ${product.description}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[11px] text-slate-400 block">Desde (${defVer.label.split(' ')[1]})</span>
+                            <span class="font-display text-2xl font-bold text-white">${formatEUR(defVer.price)}</span>
+                        </div>
+                        <button onclick="openProductModal(${product.id})" 
+                            class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-emerald-400 text-white hover:text-slate-950 font-semibold text-xs transition flex items-center gap-1.5">
+                            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Configurar
+                        </button>
+                    </div>
+                </div>
+            `}).join('');
+
+            lucide.createIcons();
+        }
+
+        // Filtros y Búsqueda
+        function filterByCategory(category) {
+            currentCategory = category;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = "cat-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-400 text-slate-950 transition whitespace-nowrap";
+                } else {
+                    btn.className = "cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition whitespace-nowrap";
+                }
+            });
+            renderCatalog();
+        }
+
+        function resetFilters() {
+            searchQuery = '';
+            document.getElementById('search-input').value = '';
+            document.getElementById('search-input-mobile').value = '';
+            filterByCategory('Todas');
+        }
+
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            document.getElementById('search-input-mobile').value = searchQuery;
+            renderCatalog();
+        });
+
+        document.getElementById('search-input-mobile').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            document.getElementById('search-input').value = searchQuery;
+            renderCatalog();
+        });
+
+        // 3. MODAL DE PRODUCTO Y PERSONALIZACIÓN CON TARIFAS EXACTAS
+        function openProductModal(productId, overrideVersion = null) {
+            selectedProduct = PRODUCTS.find(p => p.id === productId);
+            if (!selectedProduct) return;
+
+            selectedVersionKey = overrideVersion || selectedProduct.defaultVersion || 'fan';
+            document.getElementById('version-selector').value = selectedVersionKey;
+
+            document.getElementById('custom-name-input').value = '';
+            document.getElementById('custom-number-input').value = '';
+            document.querySelectorAll('.patch-checkbox').forEach(cb => cb.checked = false);
+            
+            document.getElementById('modal-category').textContent = selectedProduct.category;
+            document.getElementById('modal-title').textContent = selectedProduct.name;
+            document.getElementById('modal-season').textContent = selectedProduct.season;
+            
+            selectVersion(selectedVersionKey);
+
+            const modal = document.getElementById('product-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function selectVersion(verKey) {
+            selectedVersionKey = verKey;
+            const ver = VERSIONS[verKey];
+            
+            // Actualizar vista previa SVG (manga corta vs larga)
+            document.getElementById('modal-jersey-preview').innerHTML = generateJerseySVG(selectedProduct, "w-40 h-40", ver.isLongSleeve);
+            document.getElementById('preview-version-badge').textContent = ver.label;
+
+            // Adaptar tallas si es Kids Set vs Adulto
+            const sizeContainer = document.getElementById('size-selector');
+            const sizeHint = document.getElementById('size-hint');
+            if (ver.isKids) {
+                sizeHint.textContent = "Tallas Niño (Años)";
+                const kidSizes = ['4-5A', '6-7A', '8-9A', '10-11A', '12-13A'];
+                sizeContainer.innerHTML = kidSizes.map(sz => `
+                    <button type="button" onclick="selectSize('${sz}')" class="size-btn py-2 rounded-xl border border-slate-700 bg-slate-950 text-xs font-semibold hover:border-emerald-400 transition">${sz}</button>
+                `).join('');
+                selectSize('8-9A');
+            } else {
+                sizeHint.textContent = "Talla Adulto";
+                const adultSizes = ['S', 'M', 'L', 'XL', 'XXL'];
+                sizeContainer.innerHTML = adultSizes.map(sz => `
+                    <button type="button" onclick="selectSize('${sz}')" class="size-btn py-2 rounded-xl border border-slate-700 bg-slate-950 text-sm font-semibold hover:border-emerald-400 transition">${sz}</button>
+                `).join('');
+                selectSize('M');
+            }
+
+            updateCustomization();
+        }
+
+        function selectSize(size) {
+            selectedSize = size;
+            document.querySelectorAll('.size-btn').forEach(btn => {
+                if (btn.textContent.trim() === size) {
+                    btn.className = "size-btn py-2 rounded-xl border border-emerald-400 bg-emerald-400/15 text-emerald-400 text-xs sm:text-sm font-bold transition";
+                } else {
+                    btn.className = "size-btn py-2 rounded-xl border border-slate-700 bg-slate-950 text-xs sm:text-sm font-semibold hover:border-emerald-400 transition";
+                }
+            });
+        }
+
+        function updateCustomization() {
+            if (!selectedProduct) return;
+            const ver = VERSIONS[selectedVersionKey];
+            const customName = document.getElementById('custom-name-input').value.trim().toUpperCase();
+            const customNumber = document.getElementById('custom-number-input').value.trim();
+            
+            const hasPrinting = customName.length > 0 || customNumber.length > 0;
+            const printingCost = hasPrinting ? PRINTING_PRICE : 0;
+
+            const checkedPatches = Array.from(document.querySelectorAll('.patch-checkbox:checked')).map(cb => cb.value);
+            const patchesCount = checkedPatches.length;
+            const patchesCost = patchesCount * PATCH_PRICE;
+
+            const finalPrice = ver.price + printingCost + patchesCost;
+
+            // Actualizar textos visuales
+            document.getElementById('preview-name').textContent = customName || "SIN NOMBRE";
+            document.getElementById('preview-number').textContent = customNumber || "--";
+            document.getElementById('preview-patches-badge').textContent = `${patchesCount} parche${patchesCount !== 1 ? 's' : ''}`;
+            document.getElementById('patches-cost-label').textContent = `+ ${formatEUR(patchesCost)}`;
+            document.getElementById('modal-price').textContent = formatEUR(finalPrice);
+
+            let breakdownParts = [`Base: ${formatEUR(ver.price)}`];
+            if (hasPrinting) breakdownParts.push(`Dorsal: +${formatEUR(PRINTING_PRICE)}`);
+            if (patchesCount > 0) breakdownParts.push(`${patchesCount} parche${patchesCount > 1 ? 's' : ''}: +${formatEUR(patchesCost)}`);
+            document.getElementById('price-breakdown').textContent = breakdownParts.join(' • ');
+        }
+
+        // 4. CARRITO DE COMPRAS FUNCIONAL
+        function confirmAddToCart() {
+            if (!selectedProduct) return;
+            const ver = VERSIONS[selectedVersionKey];
+            const customName = document.getElementById('custom-name-input').value.trim().toUpperCase();
+            const customNumber = document.getElementById('custom-number-input').value.trim();
+            const hasPrinting = customName.length > 0 || customNumber.length > 0;
+            const checkedPatches = Array.from(document.querySelectorAll('.patch-checkbox:checked')).map(cb => cb.value);
+
+            const unitPrice = ver.price + (hasPrinting ? PRINTING_PRICE : 0) + (checkedPatches.length * PATCH_PRICE);
+            const itemKey = `${selectedProduct.id}-${ver.id}-${selectedSize}-${customName}-${customNumber}-${checkedPatches.join(',')}`;
+            const existingIndex = cart.findIndex(item => item.key === itemKey);
+
+            if (existingIndex > -1) {
+                cart[existingIndex].qty += 1;
+            } else {
+                cart.push({
+                    key: itemKey,
+                    product: selectedProduct,
+                    version: ver,
+                    size: selectedSize,
+                    customName: customName || null,
+                    customNumber: customNumber || null,
+                    patches: checkedPatches,
+                    unitPrice: unitPrice,
+                    qty: 1
+                });
+            }
+
+            saveAndRenderCart();
+            closeProductModal();
+            showToast("¡Añadida al carrito!", `${selectedProduct.name} • ${ver.label}`);
+        }
+
+        function updateCartQty(key, delta) {
+            const idx = cart.findIndex(i => i.key === key);
+            if (idx === -1) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            saveAndRenderCart();
+        }
+
+        function saveAndRenderCart() {
+            localStorage.setItem('kitsai_cart_v2', JSON.stringify(cart));
+            const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+            document.getElementById('cart-badge').textContent = totalItems;
+
+            const container = document.getElementById('cart-items-container');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            const simCheckoutBtn = document.getElementById('sim-checkout-btn');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-16 h-16 rounded-2xl bg-slate-800/80 flex items-center justify-center text-slate-500 mb-4">
+                            <i data-lucide="shopping-bag" class="w-8 h-8"></i>
+                        </div>
+                        <p class="font-bold text-white">Tu carrito está vacío</p>
+                        <p class="text-xs text-slate-400 mt-1 max-w-xs">Elige entre nuestras equipaciones desde 20 € o pide cualquier camiseta real a nuestra IA.</p>
+                    </div>
+                `;
+                document.getElementById('cart-subtotal').textContent = formatEUR(0);
+                document.getElementById('cart-total').textContent = formatEUR(0);
+                checkoutBtn.disabled = true;
+                if (simCheckoutBtn) simCheckoutBtn.disabled = true;
+                lucide.createIcons();
+                return;
+            }
+
+            checkoutBtn.disabled = false;
+            if (simCheckoutBtn) simCheckoutBtn.disabled = false;
+            let subtotal = 0;
+
+            container.innerHTML = cart.map(item => {
+                subtotal += item.unitPrice * item.qty;
+                const verLabel = item.version ? item.version.label : '🚶🏻‍♂️ Fan Version';
+                const isLS = item.version ? item.version.isLongSleeve : false;
+
+                const customLabel = (item.customName || item.customNumber) 
+                    ? `<span class="inline-block text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-md font-medium">Dorsal (+2€): ${item.customName || ''} #${item.customNumber || ''}</span>`
+                    : '';
+
+                const patchesLabel = (item.patches && item.patches.length > 0)
+                    ? `<span class="inline-block text-[10px] bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 px-2 py-0.5 rounded-md font-medium">${item.patches.length} Parche${item.patches.length > 1 ? 's' : ''} (+${item.patches.length}€)</span>`
+                    : '';
+
+                return `
+                    <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 flex gap-3.5 items-center">
+                        <div class="w-16 h-16 bg-slate-900 rounded-xl flex items-center justify-center shrink-0 border border-slate-800">
+                            ${generateJerseySVG(item.product, "w-12 h-12", isLS)}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-sm font-bold text-white truncate">${item.product.name}</h4>
+                            <p class="text-[11px] text-slate-400">${verLabel} • Talla <strong class="text-slate-200">${item.size}</strong></p>
+                            <div class="flex flex-wrap gap-1 mt-1.5">
+                                ${customLabel}
+                                ${patchesLabel}
+                            </div>
+                            <div class="flex items-center justify-between mt-3">
+                                <span class="font-display font-bold text-emerald-400">${formatEUR(item.unitPrice * item.qty)}</span>
+                                <div class="flex items-center gap-2 bg-slate-900 border border-slate-800 rounded-lg p-1">
+                                    <button onclick="updateCartQty('${item.key}', -1)" class="w-6 h-6 flex items-center justify-center text-slate-400 hover:text-white">-</button>
+                                    <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                                    <button onclick="updateCartQty('${item.key}', 1)" class="w-6 h-6 flex items-center justify-center text-slate-400 hover:text-white">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('cart-subtotal').textContent = formatEUR(subtotal);
+            document.getElementById('cart-total').textContent = formatEUR(subtotal);
+            lucide.createIcons();
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        // Enviar resumen completo del carrito directamente al WhatsApp (+34 666 47 50 34)
+        function sendCartToWhatsApp() {
+            if (cart.length === 0) return;
+
+            let total = 0;
+            let lines = [
+                "⚽ *NUEVO PEDIDO - EL MUNDO DEL 10* ⚽",
+                "----------------------------------"
+            ];
+
+            cart.forEach((item, index) => {
+                const lineTotal = item.unitPrice * item.qty;
+                total += lineTotal;
+                const verClean = item.version ? item.version.label : "Fan Version";
+                const dorsalText = (item.customName || item.customNumber)
+                    ? `\n   • Dorsal (+2€): ${item.customName || ''} #${item.customNumber || ''}`
+                    : "";
+                const patchesText = (item.patches && item.patches.length > 0)
+                    ? `\n   • Parches (+${item.patches.length}€): ${item.patches.join(', ')}`
+                    : "";
+
+                lines.push(
+                    `*${index + 1}. ${item.product.name}* (x${item.qty})`,
+                    `   • Versión: ${verClean}`,
+                    `   • Talla: ${item.size}${dorsalText}${patchesText}`,
+                    `   • Subtotal: ${formatEUR(lineTotal)}`,
+                    ""
+                );
+            });
+
+            lines.push("----------------------------------");
+            lines.push(`💰 *TOTAL A PAGAR: ${formatEUR(total)}*`);
+            lines.push("¡Hola! Quiero confirmar este pedido.");
+
+            const message = encodeURIComponent(lines.join("\n"));
+            const whatsappUrl = `https://wa.me/34666475034?text=${message}`;
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        function processCheckout() {
+            const total = document.getElementById('cart-total').textContent;
+            cart = [];
+            saveAndRenderCart();
+            toggleCart();
+            showToast("¡Pedido Confirmado!", `Total: ${total}. También puedes escribirnos al +34 666 47 50 34.`);
+        }
+
+        function showToast(title, msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+
+        // 5. INTEGRACIÓN CON GEMINI API (LOCALIZADOR DE CAMISETAS REALES Y ASESOR)
+        const apiKey = ""; // Proporcionado automáticamente en tiempo de ejecución
+
+        function openAIModal(tab = 'realfinder') {
+            const modal = document.getElementById('ai-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            switchAITab(tab);
+            lucide.createIcons();
+        }
+
+        function closeAIModal() {
+            const modal = document.getElementById('ai-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function switchAITab(tab) {
+            const realTab = document.getElementById('tab-realfinder');
+            const recTab = document.getElementById('tab-recommender');
+            const realPanel = document.getElementById('ai-panel-realfinder');
+            const recPanel = document.getElementById('ai-panel-recommender');
+            document.getElementById('ai-result-box').classList.add('hidden');
+
+            if (tab === 'realfinder') {
+                realTab.className = "py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 bg-emerald-400 text-slate-950 transition";
+                recTab.className = "py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 text-slate-400 hover:text-white transition";
+                realPanel.classList.remove('hidden');
+                recPanel.classList.add('hidden');
+            } else {
+                recTab.className = "py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 bg-emerald-400 text-slate-950 transition";
+                realTab.className = "py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 text-slate-400 hover:text-white transition";
+                recPanel.classList.remove('hidden');
+                realPanel.classList.add('hidden');
+            }
+        }
+
+        function setRealPrompt(text) {
+            document.getElementById('ai-real-prompt').value = text;
+        }
+
+        function setRecPrompt(text) {
+            document.getElementById('ai-rec-prompt').value = text;
+        }
+
+        // Llamada con Exponential Backoff y soporte opcional para respuesta JSON estructurada
+        async function callGeminiAPI(systemInstruction, userQuery, jsonSchema = null) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemInstruction }] }
+            };
+
+            if (jsonSchema) {
+                payload.generationConfig = {
+                    responseMimeType: "application/json",
+                    responseSchema: jsonSchema
+                };
+            }
+
+            const delays = [1000, 2000, 4000];
+            for (let attempt = 0; attempt <= delays.length; attempt++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    const data = await response.json();
+                    return data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+                } catch (err) {
+                    if (attempt === delays.length) throw err;
+                    await new Promise(res => setTimeout(res, delays[attempt]));
+                }
+            }
+        }
+
+        function formatAIText(text) {
+            return text
+                .replace(/\*\*(.*?)\*\*/g, '<strong class="text-emerald-400 font-semibold">$1</strong>')
+                .replace(/\n\n/g, '</p><p class="mt-2">')
+                .replace(/\n/g, '<br>');
+        }
+
+        // MODO 1: LOCALIZADOR DE CAMISETAS REALES HISTÓRICAS O ACTUALES
+        async function askAIRealShirt() {
+            const query = document.getElementById('ai-real-prompt').value.trim();
+            if (!query) {
+                showToast("Indica qué camiseta buscas", "Escribe el club, selección o temporada real que deseas.");
+                return;
+            }
+
+            const loader = document.getElementById('ai-loading');
+            const resultBox = document.getElementById('ai-result-box');
+            const resultContent = document.getElementById('ai-result-content');
+            const actionFooter = document.getElementById('ai-action-footer');
+
+            loader.classList.remove('hidden');
+            resultBox.classList.add('hidden');
+            actionFooter.innerHTML = '';
+
+            const schema = {
+                type: "OBJECT",
+                properties: {
+                    shirtName: { type: "STRING", description: "Nombre oficial real de la camiseta (ej. Real Madrid Segunda Equipación 2016/17)" },
+                    seasonLabel: { type: "STRING", description: "Temporada y tipo de equipación real" },
+                    category: { type: "STRING", description: "Una de: LaLiga, Premier League, Selecciones, Retro" },
+                    historicalSummary: { type: "STRING", description: "Explicación breve en español confirmando los detalles reales de esa camiseta histórica o actual, colores reales y jugadores icónicos que la llevaron." },
+                    recommendedVersionKey: { type: "STRING", description: "Clave exacta entre: fan, player, retro, kids, ls_fan, ls_player, ls_retro" },
+                    primaryHex: { type: "STRING", description: "Color principal real en hexadecimal (ej. #4B0082)" },
+                    secondaryHex: { type: "STRING", description: "Color secundario real en hexadecimal (ej. #FFFFFF)" },
+                    accentHex: { type: "STRING", description: "Color de acento/escudo real en hexadecimal (ej. #D4AF37)" },
+                    patternType: { type: "STRING", description: "Uno de: clean, stripes, sash, sleeves" }
+                },
+                required: ["shirtName", "seasonLabel", "category", "historicalSummary", "recommendedVersionKey", "primaryHex", "secondaryHex", "accentHex", "patternType"]
+            };
+
+            const systemPrompt = `Eres un historiador y catalogador experto en camisetas reales de fútbol oficial de todos los tiempos.
+            El usuario te pedirá una camiseta REAL de un club o selección (actual o histórica). NO inventes equipos ficticios; identifica la equipación real exacta que pide el usuario.
+            Asigna la clave de versión ('recommendedVersionKey') más acorde según su petición y nuestras tarifas exactas:
+            - 'fan': Fan Version (20 €)
+            - 'player': Player Version (22 €)
+            - 'retro': Retro Version (22 €) - úsala si es de temporadas pasadas/clásicas
+            - 'kids': Kids Set (20 €) - si pide talla infantil o niño
+            - 'ls_fan': Long-sleeve Fan (22 €) - si pide manga larga actual
+            - 'ls_player': Long-sleeve Player (24 €) - si pide manga larga versión jugador
+            - 'ls_retro': Long-sleeve Retro (24 €) - si pide manga larga clásica/retro
+            Devuelve colores hexadecimales fieles a la camiseta real.`;
+
+            try {
+                const jsonRaw = await callGeminiAPI(systemPrompt, query, schema);
+                const shirtData = JSON.parse(jsonRaw);
+                const verInfo = VERSIONS[shirtData.recommendedVersionKey] || VERSIONS.fan;
+
+                // Añadir dinámicamente esta camiseta real al catálogo de la sesión
+                const newId = Date.now();
+                const realProduct = {
+                    id: newId,
+                    name: shirtData.shirtName,
+                    category: ["LaLiga", "Premier League", "Selecciones", "Retro"].includes(shirtData.category) ? shirtData.category : "Retro",
+                    season: shirtData.seasonLabel,
+                    defaultVersion: verInfo.id,
+                    primaryColor: shirtData.primaryHex || "#1e293b",
+                    secondaryColor: shirtData.secondaryHex || "#ffffff",
+                    accentColor: shirtData.accentHex || "#00f59b",
+                    pattern: ["clean", "stripes", "sash", "sleeves"].includes(shirtData.patternType) ? shirtData.patternType : "clean",
+                    badge: "Localizada IA",
+                    description: shirtData.historicalSummary
+                };
+
+                PRODUCTS.unshift(realProduct);
+                renderCatalog();
+
+                resultContent.innerHTML = `
+                    <div class="flex flex-col sm:flex-row gap-4 items-center bg-slate-900/90 border border-slate-800 p-4 rounded-2xl">
+                        <div class="w-28 h-28 bg-slate-950 rounded-xl flex items-center justify-center shrink-0 border border-slate-800">
+                            ${generateJerseySVG(realProduct, "w-24 h-24", verInfo.isLongSleeve)}
+                        </div>
+                        <div class="space-y-1.5 text-center sm:text-left">
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-400/15 text-emerald-400 border border-emerald-400/30">
+                                ${verInfo.label} • ${formatEUR(verInfo.price)}
+                            </span>
+                            <h4 class="font-bold text-lg text-white">${realProduct.name}</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">${shirtData.historicalSummary}</p>
+                        </div>
+                    </div>
+                `;
+
+                actionFooter.innerHTML = `
+                    <button onclick="closeAIModal(); openProductModal(${realProduct.id}, '${verInfo.id}');" 
+                        class="w-full py-3 px-4 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-lg">
+                        <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                        Elegir Talla, Dorsal (+2€) o Parches (+1€) — ${formatEUR(verInfo.price)}
+                    </button>
+                `;
+
+                loader.classList.add('hidden');
+                resultBox.classList.remove('hidden');
+                lucide.createIcons();
+            } catch (error) {
+                loader.classList.add('hidden');
+                resultContent.innerHTML = `<p class="text-rose-400">No se pudo conectar con Gemini AI en este momento. Inténtalo de nuevo.</p>`;
+                resultBox.classList.remove('hidden');
+            }
+        }
+
+        // MODO 2: ASESOR DE COMPRA IA ADAPTADO A LAS NUEVAS TARIFAS
+        async function askAIRecommender() {
+            const prompt = document.getElementById('ai-rec-prompt').value.trim();
+            if (!prompt) {
+                showToast("Escribe tu consulta", "Cuéntale a la IA qué estilo o versión prefieres.");
+                return;
+            }
+
+            const loader = document.getElementById('ai-loading');
+            const resultBox = document.getElementById('ai-result-box');
+            const resultContent = document.getElementById('ai-result-content');
+            const actionFooter = document.getElementById('ai-action-footer');
+
+            loader.classList.remove('hidden');
+            resultBox.classList.add('hidden');
+            actionFooter.innerHTML = '';
+
+            const catalogSummary = PRODUCTS.slice(0, 12).map(p => `- ID:${p.id} | ${p.name} (${p.category}) | ${p.description}`).join('\n');
+            const systemPrompt = `Eres el asesor experto de la tienda de camisetas reales de fútbol KitsAI.
+            Nuestras tarifas oficiales exactas son:
+            - 🚶🏻‍♂️ Fan Version: 20 €
+            - 🏃🏻‍♂️ Player Version: 22 €
+            - 🧍🏻 Retro Version: 22 €
+            - 🧍🏼 Kids Set: 20 €
+            - 🕴🏻 Long-sleeve Fan: 22 €
+            - 🕺🏻 Long-sleeve Player: 24 €
+            - 🕺🏻 Long-sleeve Retro: 24 €
+            Extras: Nombre y dorsal (+2 €), cada parche oficial (+1 €).
+            Catálogo actual:\n${catalogSummary}\n
+            Recomienda la mejor camiseta real del catálogo y qué versión/extras elegir según lo que pide el usuario. Sé conciso y al final incluye [ID:X] con el ID del producto recomendado.`;
+
+            try {
+                const reply = await callGeminiAPI(systemPrompt, prompt);
+                const idMatch = reply.match(/\[ID:(\d+)\]/);
+                const cleanReply = reply.replace(/\[ID:\d+\]/g, '').trim();
+
+                resultContent.innerHTML = `<p>${formatAIText(cleanReply)}</p>`;
+
+                if (idMatch) {
+                    const recId = parseInt(idMatch[1], 10);
+                    const recProd = PRODUCTS.find(p => p.id === recId);
+                    if (recProd) {
+                        const defVer = VERSIONS[recProd.defaultVersion] || VERSIONS.fan;
+                        actionFooter.innerHTML = `
+                            <button onclick="closeAIModal(); openProductModal(${recProd.id});" 
+                                class="w-full py-2.5 px-4 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-semibold text-xs transition flex items-center justify-center gap-2">
+                                <i data-lucide="shirt" class="w-4 h-4"></i>
+                                Configurar ${recProd.name} (Desde ${formatEUR(defVer.price)})
+                            </button>
+                        `;
+                    }
+                }
+
+                loader.classList.add('hidden');
+                resultBox.classList.remove('hidden');
+                lucide.createIcons();
+            } catch (error) {
+                loader.classList.add('hidden');
+                resultContent.innerHTML = `<p class="text-rose-400">Hubo un problema al conectar con Gemini AI. Por favor, inténtalo de nuevo.</p>`;
+                resultBox.classList.remove('hidden');
+            }
+        }
+
+        // Inicialización al cargar la página
+        window.onload = () => {
+            renderCatalog();
+            saveAndRenderCart();
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
