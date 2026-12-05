@@ -1316,7 +1316,7 @@
 
         // Llamada con Exponential Backoff y soporte opcional para respuesta JSON estructurada
         async function callGeminiAPI(systemInstruction, userQuery, jsonSchema = null) {
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=AQ.Ab8RN6IRB3A5lcm_rR2bBAE3Ah2El5DUrWXrJ4PXHuRKDderOA`;
             const payload = {
                 contents: [{ parts: [{ text: userQuery }] }],
                 systemInstruction: { parts: [{ text: systemInstruction }] }
